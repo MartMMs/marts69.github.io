@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@plugin "tailwind-scrollbar-hide";
+
+@theme {
+  /* Typography */
+  --font-sans: "Inter", sans-serif;
+  /* accent  */
+  --color-accent-50: oklch(0.98 0.02 232);
+  --color-accent-100: oklch(0.95 0.05 232);
+  --color-accent-200: oklch(0.9 0.09 232);
+  --color-accent-300: oklch(0.85 0.12 232);
+  --color-accent-400: oklch(0.78 0.15 232);
+  --color-accent-500: oklch(0.74 0.16 232);
+  --color-accent-600: oklch(0.64 0.14 232);
+  --color-accent-700: oklch(0.54 0.12 232);
+  --color-accent-800: oklch(0.45 0.1 232);
+  --color-accent-900: oklch(0.38 0.08 232);
+  --color-accent-950: oklch(0.27 0.06 232);
+  /* base*/
+  --color-base-50: oklch(0.985 0 0);
+  --color-base-100: oklch(0.97 0 0);
+  --color-base-200: oklch(0.922 0 0);
+  --color-base-300: oklch(0.87 0 0);
+  --color-base-400: oklch(0.708 0 0);
+  --color-base-500: oklch(0.556 0 0);
+  --color-base-600: oklch(0.439 0 0);
+  --color-base-700: oklch(0.371 0 0);
+  --color-base-800: oklch(0.269 0 0);
+  --color-base-900: oklch(0.205 0 0);
+  --color-base-950: oklch(0.145 0 0);
+}
+
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none;
+  }
+}
+
+body.edit-mode-active.custom-cursor-active,
+body.edit-mode-active.custom-cursor-active [data-editable] {
+  cursor: text;
+}
+
+body.edit-mode-active [data-editable] {
+  outline: 1px dashed color-mix(in oklab, var(--color-accent-500) 70%, transparent);
+  outline-offset: 4px;
+  border-radius: 2px;
+  transition: outline-color 0.2s ease, background-color 0.2s ease;
+}
+
+body.edit-mode-active [data-editable]:focus {
+  outline: 2px solid var(--color-accent-500);
+  background-color: color-mix(in oklab, var(--color-accent-500) 8%, transparent);
+}
+
+body.edit-mode-active a:not([data-editable]):not([data-editable-link]),
+body.edit-mode-active [data-portfolio-media] {
+  pointer-events: none;
+}
+
+body.edit-mode-active [data-editable-link] {
+  pointer-events: auto;
+}
+
+body.edit-mode-active .editable-link-trigger {
+  display: inline-flex;
+  pointer-events: auto;
+}
+
+body.edit-mode-active [data-editable-image] {
+  cursor: pointer;
+  outline: 1px dashed color-mix(in oklab, var(--color-accent-500) 70%, transparent);
+  outline-offset: 4px;
+}
+
+body.edit-mode-active [data-editable-image],
+body.edit-mode-active .editable-image {
+  pointer-events: auto;
+}
+
+body.edit-mode-active .editable-image-badge {
+  display: flex;
+}
+
+.scroll-word-wrap {
+  padding-bottom: 0.08em;
+}
+
+.scroll-word {
+  will-change: transform, opacity, filter;
+}
