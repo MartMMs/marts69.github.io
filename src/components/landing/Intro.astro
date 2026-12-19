@@ -24,11 +24,12 @@ const introDefault =
           [
             { href: "https://github.com/MartMMs", text: "GitHub", primary: true },
             { href: "https://www.linkedin.com/in/matheusmoreira1/", text: "LinkedIn" },
+            { href: "/curriculo-matheus-martins-moreira.pdf", text: "Currículo (PDF)" },
             { href: "mailto:matheus.3moreira@gmail.com", text: "E-mail" },
           ].map((l) => (
             <a
               href={l.href}
-              target={l.href.startsWith("http") ? "_blank" : undefined}
+              target={l.href.startsWith("http") || l.href.endsWith(".pdf") ? "_blank" : undefined}
               rel={l.href.startsWith("http") ? "noopener" : undefined}
               class:list={[
                 "rounded-full px-5 py-2.5 text-sm font-medium tracking-tight transition-colors",
