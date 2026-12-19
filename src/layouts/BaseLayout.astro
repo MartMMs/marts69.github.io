@@ -27,6 +27,28 @@ import ApplyContentOverrides from "@/components/global/ApplyContentOverrides.ast
       <Footer />
       <div aria-hidden="true" class="h-[12vh]"></div>
     </div>
+    <div
+      id="email-toast"
+      role="status"
+      aria-live="polite"
+      class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-accent-400 px-5 py-3 text-sm font-medium text-base-950 opacity-0 transition-opacity duration-300"
+    ></div>
+    <script>
+      // mailto: não faz nada sem programa de e-mail instalado; copiar o endereço sempre funciona
+      document.addEventListener("click", (e) => {
+        const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="mailto:"]');
+        if (!link) return;
+        const email = link.getAttribute("href")!.slice(7);
+        const toast = document.getElementById("email-toast")!;
+        (navigator.clipboard ? navigator.clipboard.writeText(email) : Promise.reject()).then(
+          () => (toast.textContent = `E-mail copiado: ${email}`),
+          () => (toast.textContent = email),
+        ).finally(() => {
+          toast.style.opacity = "1";
+          setTimeout(() => (toast.style.opacity = "0"), 3500);
+        });
+      });
+    </script>
     <EditModeButton client:load />
     <EditLinkModal client:load />
     

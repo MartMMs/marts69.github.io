@@ -21,6 +21,7 @@ export type PortfolioCase = {
   title: string;
   description: string;
   category: string;
+  repo?: string;
   detail: CaseDetail;
 };
 
@@ -117,6 +118,7 @@ export const workItems: PortfolioCase[] = [
 export const projectItems: PortfolioCase[] = [
   {
     slug: "gestao-spa",
+    repo: "https://github.com/MartMMs/Gestao",
     year: "2026",
     title: "Gestão de Spa e Clínica",
     description:
@@ -134,6 +136,7 @@ export const projectItems: PortfolioCase[] = [
   },
   {
     slug: "api-point",
+    repo: "https://github.com/MartMMs/API-Point",
     year: "2026",
     title: "PointsExtras — API de ponto com FastAPI",
     description:

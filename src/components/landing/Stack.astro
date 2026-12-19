@@ -1,0 +1,25 @@
+---
+import Text from "@/components/fundations/elements/Text.astro";
+import Wrapper from "@/components/fundations/containers/Wrapper.astro";
+
+const grupos = [
+  { titulo: "Back-end", itens: "Python · FastAPI · Node.js · TypeScript · PostgreSQL · Redis" },
+  { titulo: "Front-end", itens: "React · Tailwind · Socket.IO" },
+  { titulo: "Infra e DevOps", itens: "Docker · Linux · Git · GitHub Actions · Proxmox · Active Directory" },
+];
+---
+
+<section aria-label="Stack">
+  <Wrapper variant="standard" class="pb-8">
+    <div class="grid grid-cols-1 gap-6 border-t border-base-200 pt-8 dark:border-base-800 lg:grid-cols-4">
+      {
+        grupos.map((g, i) => (
+          <div class:list={[i === 0 && "lg:col-start-2"]}>
+            <Text tag="p" variant="textXS" class="uppercase text-accent-700 dark:text-accent-400">{g.titulo}</Text>
+            <Text tag="p" variant="textSM" class="mt-2 text-base-900 dark:text-white">{g.itens}</Text>
+          </div>
+        ))
+      }
+    </div>
+  </Wrapper>
+</section>

@@ -76,6 +76,16 @@ const projectsEyebrowDefault = "Projetos em destaque Seus projetos";
             >
               Ver case: {project.title} →
             </a>
+            {project.repo && (
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noopener"
+                class="ml-6 mt-6 inline-block text-sm font-medium text-base-600 underline-offset-4 hover:underline dark:text-base-300"
+              >
+                Código no GitHub ↗
+              </a>
+            )}
             {(getImageSrc(`projects.${project.slug}.image`) || !import.meta.env.PROD) && (
             <PortfolioMediaLink href={`/projeto/${project.slug}`}>
               <EditableImage

@@ -4,15 +4,9 @@ import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 
 // Prints tirados rodando cada programa de verdade
 const cursos = [
-  { img: "imc.png", title: "Calculadora de IMC", text: "Primeiro programa em Python: pergunta nome, peso e altura e diz a faixa do IMC.", tag: "Python · Lógica" },
-  { img: "rest2.png", title: "Sabor Express", text: "Sistema de restaurantes no terminal: cadastrar, listar e ativar/desativar.", tag: "Python · Curso 1" },
-  { img: "sabor.png", title: "Sabor Express — minha versão", text: "Refiz o projeto do meu jeito, com funções documentadas e tabela formatada.", tag: "Python" },
-  { img: "rest3.png", title: "Restaurantes com avaliações", text: "Classes Restaurante e Avaliacao com média das notas dos clientes.", tag: "Python · POO" },
-  { img: "cardapio.png", title: "Cardápio com herança", text: "Pratos e bebidas herdam de ItemDeCardapio e cada um aplica seu desconto.", tag: "Python · POO" },
-  { img: "calc.png", title: "Calculadora simples", text: "As quatro operações com texto colorido no terminal (colorama).", tag: "Python" },
-  { img: "js-jogo.png", title: "Jogo do número secreto", text: "Adivinhe o número entre 1 e 2000 com dicas de maior e menor.", tag: "JavaScript · Lógica" },
-  { img: "relogio.png", title: "Loja Virtual — pipeline", text: "Scripts que rodam no pipeline do GitLab CI dentro de um container Docker.", tag: "DevOps · Docker" },
-  { img: "devops-grafico.png", title: "Gráfico de vendas", text: "Gerado automaticamente pelo pipeline com matplotlib.", tag: "DevOps · Python" },
+  { img: "cardapio.png", title: "Cardápio com herança", text: "Pratos e bebidas herdam de ItemDeCardapio e cada um aplica seu próprio desconto.", tag: "Python · POO" },
+  { img: "rest3.png", title: "Restaurantes com avaliações", text: "Classes Restaurante e Avaliacao, com média das notas calculada pela própria classe.", tag: "Python · POO" },
+  { img: "devops-grafico.png", title: "Pipeline com Docker", text: "Pipeline no GitLab CI que roda os scripts num container e gera este gráfico sozinho.", tag: "DevOps · Docker" },
 ];
 ---
 
@@ -20,10 +14,10 @@ const cursos = [
   <Wrapper variant="standard" class="py-12 lg:py-24">
     <div class="grid grid-cols-1 lg:grid-cols-4 items-start">
       <div class="lg:col-start-2">
-        <Text tag="p" variant="textSM" class="text-base-600 dark:text-base-300">Cursos · Rodando de verdade</Text>
+        <Text tag="p" variant="textSM" class="text-base-600 dark:text-base-300">Estudos · Rodando de verdade</Text>
       </div>
       <Text tag="h2" variant="textXL" class="font-semibold leading-snug tracking-tighter lg:col-span-2 text-base-900 dark:text-white">
-        Cursos e estudos
+        Estudos
       </Text>
     </div>
 
