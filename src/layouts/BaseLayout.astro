@@ -27,27 +27,48 @@ import ApplyContentOverrides from "@/components/global/ApplyContentOverrides.ast
       <Footer />
       <div aria-hidden="true" class="h-[12vh]"></div>
     </div>
-    <div
-      id="email-toast"
-      role="status"
-      aria-live="polite"
-      class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-accent-400 px-5 py-3 text-sm font-medium text-base-950 opacity-0 transition-opacity duration-300"
-    ></div>
+    <dialog
+      id="contato"
+      class="m-auto w-[min(92vw,28rem)] rounded-2xl border border-base-800 bg-base-900 p-6 text-white backdrop:bg-black/60"
+    >
+      <p class="text-xs uppercase tracking-wide text-accent-400">Contato</p>
+      <p class="mt-2 break-all text-lg font-semibold" id="contato-email">matheus.3moreira@gmail.com</p>
+      <div class="mt-5 flex flex-col gap-2">
+        <button type="button" id="contato-copiar" class="rounded-full bg-accent-400 px-5 py-2.5 text-sm font-medium text-base-950 hover:bg-accent-300">Copiar e-mail</button>
+        <a id="contato-gmail" target="_blank" rel="noopener" class="rounded-full border border-base-700 px-5 py-2.5 text-center text-sm font-medium hover:border-accent-400">Escrever pelo Gmail</a>
+        <a id="contato-app" class="rounded-full border border-base-700 px-5 py-2.5 text-center text-sm font-medium hover:border-accent-400">Abrir no app de e-mail</a>
+        <button type="button" id="contato-fechar" class="mt-1 text-sm text-base-400 hover:text-white">Fechar</button>
+      </div>
+    </dialog>
     <script>
-      // mailto: não faz nada sem programa de e-mail instalado; copiar o endereço sempre funciona
+      // mailto: sozinho não faz nada sem app de e-mail instalado, então todo link de e-mail abre esta janela
+      const dlg = document.getElementById("contato") as HTMLDialogElement;
+      const copiar = document.getElementById("contato-copiar") as HTMLButtonElement;
+      let email = "";
       document.addEventListener("click", (e) => {
         const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="mailto:"]');
-        if (!link) return;
-        const email = link.getAttribute("href")!.slice(7);
-        const toast = document.getElementById("email-toast")!;
-        (navigator.clipboard ? navigator.clipboard.writeText(email) : Promise.reject()).then(
-          () => (toast.textContent = `E-mail copiado: ${email}`),
-          () => (toast.textContent = email),
-        ).finally(() => {
-          toast.style.opacity = "1";
-          setTimeout(() => (toast.style.opacity = "0"), 3500);
-        });
+        if (!link || link.id === "contato-app") return;
+        e.preventDefault();
+        email = link.getAttribute("href")!.slice(7);
+        document.getElementById("contato-email")!.textContent = email;
+        (document.getElementById("contato-gmail") as HTMLAnchorElement).href =
+          `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(email)}`;
+        (document.getElementById("contato-app") as HTMLAnchorElement).href = `mailto:${email}`;
+        copiar.textContent = "Copiar e-mail";
+        dlg.showModal();
       });
+      copiar.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(email);
+          copiar.textContent = "Copiado ✓";
+        } catch {
+          // sem permissão de copiar: seleciona o texto para Ctrl+C
+          getSelection()?.selectAllChildren(document.getElementById("contato-email")!);
+          copiar.textContent = "Selecionado — aperte Ctrl+C";
+        }
+      });
+      document.getElementById("contato-fechar")!.addEventListener("click", () => dlg.close());
+      dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
     </script>
     <EditModeButton client:load />
     <EditLinkModal client:load />
