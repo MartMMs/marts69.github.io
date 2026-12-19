@@ -1,15 +1,16 @@
 ---
+const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <title>Matheus Martins Moreira</title>
 <meta name="description" content="Analista de TI / TechOps e desenvolvedor full-stack. Automação, infraestrutura e sistemas web." />
-<link rel="canonical" href="https://yourwebsite.com/current-page" />
+<link rel="canonical" href={url} />
 
 <!-- Open Graph -->
-<meta property="og:url" content="https://yourwebsite.com/current-page" />
+<meta property="og:url" content={url} />
 <meta property="og:title" content="Matheus Martins Moreira — Portfólio" />
 <meta property="og:description" content="Analista de TI / TechOps e desenvolvedor full-stack. Automação, infraestrutura e sistemas web." />
-<meta property="og:image" content="https://yourwebsite.com/og-image.jpg" />
+<meta property="og:image" content="https://matheusmm.me/og-image.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="Matheus Martins Moreira — Portfólio" />
@@ -20,5 +21,3 @@
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:site" content="@yourwebsite" />
-<meta name="twitter:creator" content="@yourhandle" />

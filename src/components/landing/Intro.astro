@@ -9,7 +9,7 @@ const introDefault =
 ---
 
 <section>
-  <Wrapper variant="standard" class="pb-8 pt-40 lg:pt-80">
+  <Wrapper variant="standard" class="pb-8 pt-32 lg:pt-44">
     <div class="grid grid-cols-1 lg:grid-cols-4 items-start gap-y-8">
       <Text
         tag="h1"
@@ -19,6 +19,29 @@ const introDefault =
       >
         {getContent("intro.text", introDefault)}
       </Text>
+      <div class="flex flex-wrap gap-3 lg:col-span-2 lg:col-start-3">
+        {
+          [
+            { href: "https://github.com/MartMMs", text: "GitHub", primary: true },
+            { href: "https://www.linkedin.com/in/matheusmoreira1/", text: "LinkedIn" },
+            { href: "mailto:matheus.3moreira@gmail.com", text: "E-mail" },
+          ].map((l) => (
+            <a
+              href={l.href}
+              target={l.href.startsWith("http") ? "_blank" : undefined}
+              rel={l.href.startsWith("http") ? "noopener" : undefined}
+              class:list={[
+                "rounded-full px-5 py-2.5 text-sm font-medium tracking-tight transition-colors",
+                l.primary
+                  ? "bg-accent-400 text-base-950 hover:bg-accent-300"
+                  : "border border-base-300 text-base-900 hover:border-accent-400 dark:border-base-700 dark:text-white",
+              ]}
+            >
+              {l.text}
+            </a>
+          ))
+        }
+      </div>
     </div>
   </Wrapper>
 </section>

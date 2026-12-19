@@ -5,9 +5,7 @@ import contentOverrides from "@/data/content-overrides.json";
 // sections
 import Footer from "@/components/global/Footer.astro";
 import Navigation from "@/components/global/Navigation.astro";
-import PageLoader from "@/components/global/PageLoader.astro";
 import ScrollAnimations from "@/components/global/ScrollAnimations.astro";
-import CustomCursor from "@/components/global/CustomCursor";
 import EditModeButton from "@/components/global/EditModeButton";
 import EditLinkModal from "@/components/global/EditLinkModal";
 import ApplyContentOverrides from "@/components/global/ApplyContentOverrides.astro";
@@ -22,8 +20,6 @@ import ApplyContentOverrides from "@/components/global/ApplyContentOverrides.ast
   </head>
   <body class="bg-white dark:bg-base-950 min-h-svh">
     <ApplyContentOverrides />
-    <CustomCursor client:load />
-    <PageLoader />
     <ScrollAnimations />
     <div id="page-content">
       <Navigation />

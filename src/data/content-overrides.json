@@ -22,5 +22,9 @@
   "image.projects.api-point.image": "/img/fastapi/swagger.jpg",
   "image.projects.api-point.image.context": "/img/fastapi/swagger.jpg",
   "image.projects.api-point.image.process": "/img/fastapi/teste-fluxo.png",
-  "image.projects.api-point.image.result": "/img/fastapi/teste-relatorio.png"
+  "image.projects.api-point.image.result": "/img/fastapi/teste-relatorio.png",
+  "image.work.taua-automacao-android.image": "/img/taua/adb-governanca.png",
+  "image.work.taua-automacao-android.image.process": "/img/taua/adb-governanca.png",
+  "image.work.taua-infra.image": "/img/taua/join-ad.png",
+  "image.work.taua-infra.image.process": "/img/taua/join-ad.png"
 }

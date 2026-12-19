@@ -26,7 +26,11 @@ const {
 } = Astro.props;
 
 const overrideSrc = getImageSrc(imageKey);
+// No site publicado, sem foto definida não mostra a imagem de exemplo do template
+const show = Boolean(overrideSrc) || !import.meta.env.PROD;
 ---
+
+{show && (
 
 <div class="editable-image group/image relative">
   {
@@ -55,8 +59,10 @@ const overrideSrc = getImageSrc(imageKey);
     )
   }
   <span
+    aria-hidden="true"
     class="editable-image-badge pointer-events-none absolute inset-0 hidden items-center justify-center bg-base-950/35 text-xs font-medium tracking-tight text-white"
   >
     Trocar imagem
   </span>
 </div>
+)}

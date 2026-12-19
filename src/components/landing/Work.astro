@@ -5,7 +5,7 @@ import PortfolioMediaLink from "@/components/landing/PortfolioMediaLink.astro";
 import Text from "@/components/fundations/elements/Text.astro";
 import Wrapper from "@/components/fundations/containers/Wrapper.astro";
 import { workItems } from "@/data/portfolio";
-import { getContent } from "@/lib/getContent";
+import { getContent, getImageSrc } from "@/lib/getContent";
 
 const workEyebrowDefault = "Trabalhos recentes Sua experiência";
 ---
@@ -70,6 +70,13 @@ const workEyebrowDefault = "Trabalhos recentes Sua experiência";
                 {getContent(`work.${project.slug}.category`, project.category)}
               </Text>
             </div>
+            <a
+              href={`/trabalho/${project.slug}`}
+              class="mt-6 inline-block text-sm font-medium text-accent-700 underline-offset-4 hover:underline dark:text-accent-400"
+            >
+              Ver case: {project.title} →
+            </a>
+            {(getImageSrc(`work.${project.slug}.image`) || !import.meta.env.PROD) && (
             <PortfolioMediaLink href={`/trabalho/${project.slug}`}>
               <EditableImage
                 imageKey={`work.${project.slug}.image`}
@@ -82,6 +89,7 @@ const workEyebrowDefault = "Trabalhos recentes Sua experiência";
                 class="size-full aspect-4/2 object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
               />
             </PortfolioMediaLink>
+            )}
           </article>
         ))
       }
